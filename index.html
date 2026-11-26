@@ -199,6 +199,23 @@
   .syspill { max-width: 86%; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--soft-ink); background: var(--soft); border-radius: 10px; padding: 6px 12px; }
   .timer { margin-right: 4px; }
   .opt.on { outline: 2px solid var(--amber); }
+  /* Media, docs and links */
+  .mtabs { display: flex; gap: 6px; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 6px 0 8px; }
+  .mtabs button { flex: 1; border: 0; border-radius: 10px; padding: 9px 4px; background: var(--soft); color: var(--soft-ink); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .mtabs button.on { background: var(--amber); color: var(--onaccent); }
+  .mgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .mgrid button { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: var(--soft); color: var(--muted); font-size: 11px; cursor: pointer; }
+  .mgrid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mgrid .gif { position: absolute; left: 4px; bottom: 4px; background: rgba(0,0,0,.55); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
+  .mhead { font-size: 12px; color: var(--muted); font-weight: 600; margin: 12px 2px 6px; }
+  .mitem { background: var(--surface); border-radius: 12px; padding: 10px 12px; margin: 6px 0; }
+  .mitem .file { margin: 0 0 6px; background: var(--soft); }
+  .mitem small { display: block; font-size: 12px; color: var(--muted); }
+  .mitem .lk { display: block; color: var(--link); text-decoration: underline; overflow-wrap: anywhere; margin: 2px 0 4px; }
+  .mitem .dom { font-weight: 700; color: var(--ink); font-size: 14px; }
+  .mrow { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .mrow small { flex: 1; }
+  .mrow button { flex: none; border: 0; background: var(--soft); color: var(--soft-ink); border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
   .xbox { background: var(--surface); border-radius: 12px; padding: 16px; margin: 6px 0; }
   .xbox p { margin: 0 0 12px; color: var(--soft-ink); line-height: 1.4; }
   .act.danger { color: #e8877f; }
@@ -436,6 +453,7 @@
 <div id="more" class="shade hidden">
   <div class="box">
     <button class="act" id="mProf" type="button">Profiles and settings</button>
+    <button class="act" id="mMedia" type="button">Media, docs and links</button>
     <button class="act" id="mPins" type="button">Pinned messages</button>
     <button class="act" id="mExport" type="button">Export chat</button>
     <button class="act" id="mTtl" type="button">Disappearing messages</button>
@@ -547,7 +565,7 @@
         <input id="aboutIn" maxlength="80" autocomplete="off" placeholder="A short line about you">
         <button class="primary" id="aboutSave" type="button">Save status</button>
         <div id="profMsg"></div>
-        <label>Colour theme (only on this phone)</label>
+        <label>Chat colours (changes it for both of you)</label>
         <div id="themes"></div>
       </div>
       <div class="pcard">
@@ -591,7 +609,7 @@
   var GIPHY_KEY = window.GIPHY_KEY || 'o9sMkdws363zYPGxDocg7RB3TNJJbMff', gifSeq = 0, gifLoaded = false;
   var BIG_EMOJI = ['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0A','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDE2D','\uD83D\uDE21','\uD83D\uDE31','\uD83E\uDD73','\uD83D\uDE07','\uD83D\uDE48','\uD83D\uDC4D','\uD83D\uDC4E','\uD83D\uDC4F','\uD83D\uDE4F','\uD83D\uDCAA','\uD83E\uDD1D','\uD83D\uDC4B','\uD83E\uDD32','\u2764\uFE0F','\uD83D\uDC94','\uD83D\uDD25','\u2B50','\uD83C\uDF89','\uD83C\uDF39','\u2615','\uD83C\uDF19','\u2705','\u274C','\uD83D\uDCAF','\uD83C\uDF81'];
   var pendingFile = null, MAX_FILE_MB = 25, MAX_FILE = MAX_FILE_MB * 1024 * 1024;
-  var APP_VERSION = '17 Nov, version 20'; // shown on the sign-in and Profiles screens, to check both phones match
+  var APP_VERSION = '26 Nov, version 22'; // shown on the sign-in and Profiles screens, to check both phones match
   var notifyOn = false, unread = 0, audioCtx = null;
   var typedAt = 0, typingSent = false, otherTyping = false;
   var swipe = null, swipedAt = 0;
@@ -927,6 +945,7 @@
     }
     if (m.sys === 'ses-on') return who + ' started a disappearing session. Messages sent now vanish for both of you when it ends.';
     if (m.sys === 'ses-off') return who + ' ended the disappearing session. Its messages were removed.';
+    if (m.sys === 'theme') return who + ' changed the chat colours to ' + (m.theme || 'a new theme') + '.';
     return '';
   }
 
@@ -1684,10 +1703,27 @@
     var sw = document.createElement('i');
     [t[2], t[4], t[1], t[0]].forEach(function (c) { var sp = document.createElement('span'); sp.style.background = c; sw.appendChild(sp); });
     b.appendChild(sw); b.appendChild(document.createTextNode(name));
-    b.addEventListener('click', function () { applyTheme(name); store('chatTheme', name); });
+    b.addEventListener('click', function () {
+      if (name === themeName) return;
+      applyTheme(name); store('chatTheme', name);
+      // Shared: the other phone switches too, and a short note goes into the chat
+      if (fb && me) {
+        var up = {};
+        up['meta/theme'] = name;
+        up['msgs/' + K(newId())] = { t: TS, name: me, sys: 'theme', theme: name };
+        fb.ref().update(up).catch(function (err) { setStatus('Could not change the colours: ' + errText(err)); });
+      }
+    });
     $('themes').appendChild(b);
   });
   applyTheme(themeName);
+
+  // The chat's colours are shared: when either person changes them, both phones follow
+  function onTheme(snap) {
+    var v = String(snap.val() || '');
+    if (!v || !THEMES[v] || v === themeName) return;
+    applyTheme(v); store('chatTheme', v);
+  }
 
   // ---------- Profiles ----------
   function onProfiles(snap) {
@@ -1867,6 +1903,110 @@
     }).catch(function (err) { panelNote('The times could not be loaded: ' + errText(err)); });
   });
 
+  // ---------- Media, docs and links from the whole chat ----------
+  var mediaData = null, mediaTab = 'media', mediaObs = null;
+
+  function linksIn(text) {
+    var re = /((?:https?:\/\/|www\.)[^\s<>"']+)/gi, out = [], m;
+    while ((m = re.exec(String(text || '')))) {
+      var url = m[1].replace(/[.,!?;:)\]]+$/, '');
+      out.push(/^www\./i.test(url) ? 'https://' + url : url);
+    }
+    return out;
+  }
+  function domainOf(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; } }
+  function monthLabel(t) { return new Date(t).toLocaleDateString([], { month: 'long', year: 'numeric' }); }
+  function byWhen(m) { return (isMe(m.name) ? 'You' : dn(m.name)) + ' \u00B7 ' + timeLabel(m.t); }
+
+  function showInChat(id) { closePanel(); jumpTo(id); }
+
+  $('mMedia').addEventListener('click', function () {
+    closeMore();
+    openPanel('media', 'Media, docs and links');
+    panelNote('Collecting everything shared in the chat…');
+    fb.ref('msgs').once('value').then(function (snap) {
+      var media = [], docs = [], links = [];
+      snap.forEach(function (c) {
+        var m = toMsg(c.key, c.val());
+        if (!(m.id > 0) || m.del || m.sys) return;
+        if (m.pic && !m.stk) media.push({ m: m, pic: m.pic });
+        if (m.gif) media.push({ m: m, gif: m.gif });
+        if (m.file && m.file.id) docs.push(m);
+        linksIn(m.text).forEach(function (u) { links.push({ m: m, url: u }); });
+        if (m.loc) links.push({ m: m, url: 'https://www.google.com/maps?q=' + m.loc.lat + ',' + m.loc.lng, loc: true });
+      });
+      // Newest first, like WhatsApp
+      [media, docs, links].forEach(function (a) { a.sort(function (x, y) { return (y.m || y).id - (x.m || x).id; }); });
+      mediaData = { media: media, docs: docs, links: links };
+      if (panelMode === 'media') paintMedia();
+    }).catch(function (err) { panelNote('Could not collect them: ' + errText(err)); });
+  });
+
+  function paintMedia() {
+    var list = $('panelList'), d = mediaData;
+    if (mediaObs) { mediaObs.disconnect(); mediaObs = null; }
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var tabs = document.createElement('div'); tabs.className = 'mtabs';
+    [['media', 'Media', d.media.length], ['docs', 'Docs', d.docs.length], ['links', 'Links', d.links.length]].forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = mediaTab === t[0] ? 'on' : '';
+      b.textContent = t[1] + ' (' + t[2] + ')';
+      b.addEventListener('click', function () { mediaTab = t[0]; paintMedia(); });
+      tabs.appendChild(b);
+    });
+    list.appendChild(tabs);
+    var rows = d[mediaTab];
+    if (!rows.length) {
+      var n = document.createElement('div'); n.className = 'note';
+      n.textContent = mediaTab === 'media' ? 'No pictures or GIFs have been shared yet.' : mediaTab === 'docs' ? 'No documents have been shared yet.' : 'No links have been shared yet.';
+      list.appendChild(n);
+      return;
+    }
+    var month = '', grid = null;
+    // Pictures load only as they scroll into view
+    if ('IntersectionObserver' in window) {
+      mediaObs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { mediaObs.unobserve(e.target); e.target.__load(); } });
+      }, { root: list, rootMargin: '200px' });
+    }
+    rows.forEach(function (r) {
+      var m = r.m || r, mo = monthLabel(m.t);
+      if (mo !== month) {
+        month = mo;
+        var h = document.createElement('div'); h.className = 'mhead'; h.textContent = mo; list.appendChild(h);
+        grid = null;
+      }
+      if (mediaTab === 'media') {
+        if (!grid) { grid = document.createElement('div'); grid.className = 'mgrid'; list.appendChild(grid); }
+        var cell = document.createElement('button'); cell.type = 'button'; cell.setAttribute('aria-label', 'Picture from ' + byWhen(m));
+        var src = '';
+        cell.__load = function () {
+          if (r.gif) { if (!/^https:\/\/media\d*\.giphy\.com\//.test(r.gif)) return; src = r.gif; var g = document.createElement('img'); g.alt = ''; g.src = r.gif; cell.appendChild(g); var tag = document.createElement('span'); tag.className = 'gif'; tag.textContent = 'GIF'; cell.appendChild(tag); return; }
+          cell.textContent = '\u2026';
+          fetchMedia(r.pic).then(function (s2) { src = s2; cell.textContent = ''; var im = document.createElement('img'); im.alt = ''; im.src = s2; cell.appendChild(im); })
+            .catch(function () { cell.textContent = 'Not available'; });
+        };
+        cell.addEventListener('click', function () { if (src) { $('viewerImg').src = src; $('viewer').classList.remove('hidden'); } });
+        grid.appendChild(cell);
+        if (mediaObs) mediaObs.observe(cell); else cell.__load();
+        return;
+      }
+      var it = document.createElement('div'); it.className = 'mitem';
+      if (mediaTab === 'docs') {
+        it.appendChild(makeFile(m.file));
+      } else {
+        var dom = document.createElement('div'); dom.className = 'dom'; dom.textContent = r.loc ? 'Location' : domainOf(r.url);
+        var a = document.createElement('a'); a.className = 'lk'; a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.url;
+        it.appendChild(dom); it.appendChild(a);
+      }
+      var row = document.createElement('div'); row.className = 'mrow';
+      var sm = document.createElement('small'); sm.textContent = byWhen(m);
+      var go = document.createElement('button'); go.type = 'button'; go.textContent = 'Show in chat';
+      go.addEventListener('click', function () { showInChat(m.id); });
+      row.appendChild(sm); row.appendChild(go); it.appendChild(row);
+      list.appendChild(it);
+    });
+  }
+
   // ---------- Search and pinned list (shared screen) ----------
   var panelMode = '';
   function openPanel(mode, title) {
@@ -1875,7 +2015,7 @@
     $('searchForm').classList.toggle('hidden', mode !== 'search');
     $('panel').classList.remove('hidden');
   }
-  function closePanel() { $('panel').classList.add('hidden'); }
+  function closePanel() { $('panel').classList.add('hidden'); if (mediaObs) { mediaObs.disconnect(); mediaObs = null; } }
   $('panelClose').addEventListener('click', closePanel);
 
   function panelNote(text) {
@@ -2044,7 +2184,7 @@
     v = v || {};
     var id = idOf(key), t = typeof v.t === 'number' ? v.t : nowMs();
     if (v.del) return { id: id, t: t, name: v.name || '', del: true, by: v.by || '', exp: typeof v.exp === 'number' ? v.exp : 0, ses: v.ses || '' };
-    if (v.sys) return { id: id, t: t, name: v.name || '', sys: String(v.sys), ttl: Number(v.ttl) || 0, ses: v.ses || '' };
+    if (v.sys) return { id: id, t: t, name: v.name || '', sys: String(v.sys), ttl: Number(v.ttl) || 0, ses: v.ses || '', theme: v.theme ? String(v.theme) : '' };
     var m = { id: id, t: t, name: v.name || '', text: v.text || '', pic: v.pic || '', voice: v.voice || '' };
     if (v.stk) m.stk = true;
     if (v.gif) m.gif = v.gif;
@@ -2062,7 +2202,7 @@
   function nodeOf(m, t) {
     var n = { t: t, name: m.name };
     if (m.del) { n.del = true; n.by = m.by || ''; if (m.exp) n.exp = m.exp; if (m.ses) n.ses = m.ses; return n; }
-    if (m.sys) { n.sys = m.sys; if (m.ttl) n.ttl = m.ttl; if (m.ses) n.ses = m.ses; return n; }
+    if (m.sys) { n.sys = m.sys; if (m.ttl) n.ttl = m.ttl; if (m.ses) n.ses = m.ses; if (m.theme) n.theme = m.theme; return n; }
     if (m.exp) n.exp = m.exp;
     if (m.ses) n.ses = m.ses;
     if (m.text) n.text = String(m.text).slice(0, 4000);
@@ -2232,6 +2372,7 @@
     fb.ref('meta/erased').on('value', onErased);
     fb.ref('meta/name').on('value', onName);
     fb.ref('meta/ttl').on('value', onTtl);
+    fb.ref('meta/theme').on('value', onTheme);
     fb.ref('meta/session').on('value', onSession);
     clearInterval(sweepTimer); sweepTimer = setInterval(sweep, 20000); setTimeout(sweep, 3000);
     fb.ref('meta/migrated').once('value').then(function (s) {
@@ -2272,7 +2413,7 @@
     if (liveRef) { liveRef.off(); liveRef = null; }
     try {
       fb.ref('.info/serverTimeOffset').off(); fb.ref('.info/connected').off();
-      fb.ref('pins').off(); fb.ref('profile').off(); fb.ref('meta/erased').off(); fb.ref('meta/name').off(); fb.ref('meta/ttl').off(); fb.ref('meta/session').off(); USERS.forEach(function (u) { fb.ref('state/' + u).off(); });
+      fb.ref('pins').off(); fb.ref('profile').off(); fb.ref('meta/erased').off(); fb.ref('meta/name').off(); fb.ref('meta/ttl').off(); fb.ref('meta/theme').off(); fb.ref('meta/session').off(); USERS.forEach(function (u) { fb.ref('state/' + u).off(); });
     } catch (e) {}
     clearTimeout(addTimer); addTimer = null; addBuf = [];
     clearTimeout(cacheTimer); clearTimeout(tyTimer); clearTimeout(otTimer);
