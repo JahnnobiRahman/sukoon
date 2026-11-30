@@ -598,6 +598,8 @@
 <script>
   var API = (window.CHAT_API || '').trim();
   var USERS = ['MH', 'JH'], pick = '';
+  // Names shown in the app when someone has not picked their own (sign-in still uses MH / JH)
+  var NICK = { MH: 'Ghost', JH: 'Spidey' };
   var KEEP = 500, EMOJIS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
   var me = '', pass = '', lastRow = 0, firstRow = 0, lastDay = '', busy = false, sending = false, timer = null;
   var pendingPic = '', picCache = {}, items = [], byId = {};
@@ -744,7 +746,7 @@
   $('loginForm').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var n = pick, p = $('passIn').value;
-    if (!n) { $('loginErr').textContent = 'Please choose ' + USERS.join(' or ') + ' first.'; return; }
+    if (!n) { $('loginErr').textContent = 'Please choose ' + USERS.map(dn).join(' or ') + ' first.'; return; }
     if (!p) return;
     if (!auth) { $('loginErr').textContent = 'The app could not start. Check your internet and reopen it.'; return; }
     $('loginBtn').disabled = true;
@@ -865,7 +867,7 @@
     var p = profiles[id];
     if (p && typeof p.display === 'string' && p.display.trim()) return p.display.trim();
     try { var c = JSON.parse(load('chatNames') || '{}'); if (c[id]) return c[id]; } catch (e) {}
-    return id || '';
+    return NICK[id] || id || '';
   }
 
   function paintAvatar(el, name) {
@@ -1075,7 +1077,7 @@
 
   // The line under the name: typing, online, last seen, or who you are
   function paintWho() {
-    var text = 'You are ' + me, cls = 'who';
+    var text = 'You are ' + dn(me), cls = 'who';
     if (otherTyping) { text = 'typing…'; cls = 'who typing'; }
     else if (presence && presence.online) { text = 'online'; cls = 'who online'; }
     else if (presence && presence.seen) { text = seenLabel(presence.seen); }
