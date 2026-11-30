@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Sukoon</title>
-<meta name="theme-color" content="#12222a">
+<title>STL Fabric Directory</title>
+<meta name="theme-color" content="#0e1726">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sukoon">
+<meta name="apple-mobile-web-app-title" content="STL Fabrics">
 <style>
   :root {
     --navy: #1f2f4a; --navy-2: #2b4166; --amber: #e0a030;
@@ -328,9 +328,127 @@
   .shade { background: rgba(0,0,0,.6); }
   .bubble { box-shadow: 0 1px 2px rgba(0,0,0,.35); }
   @keyframes flash { 0%, 60% { box-shadow: 0 0 0 3px var(--amber); } 100% { box-shadow: 0 1px 2px rgba(0,0,0,.35); } }
+
+  /* ---------- Decoy front page: STL Fabric Directory ---------- */
+  #decoy { position: fixed; inset: 0; z-index: 5000; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: #0e1726; color: #e8ecf3; font-family: "Lato", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  body.dk-on #login, body.dk-on #lock, body.dk-on #chat { visibility: hidden; }
+  .dk-wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  #decoy .dk-top { display: block; background: none; color: inherit; padding: env(safe-area-inset-top) 0 0; gap: 0; border-bottom: 1px solid #1d2a40; }
+  #decoy input:focus { outline: none; }
+  .dk-bar { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 12px; }
+  .dk-co { color: #e0a030; font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+  .dk-name { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .dk-nav { display: flex; gap: 4px; background: #17223a; border-radius: 12px; padding: 5px; }
+  .dk-pill { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 9px; padding: 10px 16px;
+    background: transparent; color: #e8ecf3; font-weight: 600; font-size: 16px; cursor: pointer; }
+  .dk-pill.on { background: #fff; color: #0e1726; }
+  .dk-pill svg { width: 20px; height: 20px; }
+  .dk-hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
+  .dk-hero-text { padding: 52px 0 40px; }
+  .dk-eyebrow { color: #e0a030; font-size: 13px; font-weight: 700; letter-spacing: .2em; }
+  .dk-hero h1 { font-size: 52px; line-height: 1.1; margin: 14px 0 16px; letter-spacing: -.01em; }
+  .dk-hero p { color: #c4ccd9; font-size: 19px; line-height: 1.6; margin: 0 0 30px; max-width: 640px; }
+  .dk-search { display: flex; align-items: center; background: #fff; border-radius: 8px; padding: 7px 7px 7px 20px; max-width: 530px; }
+  .dk-search svg { width: 22px; height: 22px; color: #8a94a6; flex: none; }
+  .dk-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #1c2430; font-size: 18px; padding: 12px 14px; }
+  .dk-search input::-webkit-search-cancel-button { display: none; }
+  .dk-search button { width: 46px; height: 46px; border: 0; border-radius: 6px; background: #eef0f3; color: #3a4456; cursor: pointer; display: grid; place-items: center; }
+  .dk-search button svg { width: 20px; height: 20px; color: #3a4456; }
+  #dkNote { min-height: 22px; margin-top: 12px; color: #9aa5b8; font-size: 15px; }
+  .dk-hero-art { height: 380px; overflow: hidden; display: flex; flex-direction: column; }
+  .dk-warp { height: 74px; background:
+      repeating-linear-gradient(90deg, #233a73 0 2px, #0f1d3f 2px 4px, #2d4888 4px 5px, #0b1530 5px 7px); }
+  .dk-reed { height: 52px; background:
+      repeating-linear-gradient(90deg, #d7dbe3 0 1px, #3b4256 1px 3px),
+      linear-gradient(#8a92a3, #d9dde5 30%, #6f7789 70%, #b9bfcb);
+      background-blend-mode: multiply; box-shadow: 0 -2px 0 #9aa1b0 inset, 0 2px 0 #c9ced8 inset; }
+  .dk-shed { height: 30px; background: repeating-linear-gradient(90deg, #1e3366 0 2px, #0c1733 2px 4px); }
+  .dk-bar2 { height: 6px; background: linear-gradient(#c9ced8, #7d8596); }
+  .dk-cloth { flex: 1; background:
+      repeating-linear-gradient(135deg, rgba(232,236,243,.85) 0 2px, transparent 2px 11px),
+      repeating-linear-gradient(45deg, rgba(10,20,45,.55) 0 2px, transparent 2px 6px),
+      #2a4a92; }
+  .dk-eyebrow2 { color: #7aa2f7; font-size: 14px; font-weight: 700; letter-spacing: .2em; margin-top: 18px; }
+  .dk-sec h2 { font-size: 32px; margin: 10px 0 14px; }
+  .dk-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 16px; margin-bottom: 22px; }
+  .dk-meta b { font-weight: 700; }
+  .dk-meta a, .dk-lock { color: #7aa2f7; text-decoration: none; cursor: pointer; }
+  .dk-tip { color: #9aa5b8; }
+  .dk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .dk-card { background: #111c30; border: 1px solid #26344f; border-radius: 4px; overflow: hidden; }
+  .dk-tex { height: 172px; position: relative; background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.10) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 9px),
+      linear-gradient(160deg, #34477a, #26375f 60%, #2d3f6c); }
+  .dk-tex::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
+    background: linear-gradient(#f3f3f3 0 2px, #c24a3a 2px 4px, #f3f3f3 4px 5px, #1a2440 5px); }
+  .dk-body { padding: 20px 20px 22px; }
+  .dk-code { font-size: 26px; font-weight: 600; padding-bottom: 14px; border-bottom: 1px solid #26344f; }
+  .dk-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 20px; }
+  .dk-specs small { display: block; color: #9aa5b8; font-size: 15px; margin-bottom: 6px; }
+  .dk-specs span { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 19px; }
+  .dk-specs em { font-style: normal; color: #8a94a6; font-size: 14px; font-family: inherit; margin-left: 6px; }
+  .dk-lock { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; background: none; border: 0; padding: 0; }
+  .dk-lock svg { width: 18px; height: 18px; }
+  #dkEmpty { color: #9aa5b8; padding: 28px 0; font-size: 16px; }
+  .dk-foot { border-top: 1px solid #1d2a40; margin-top: 56px; padding-top: 22px; padding-bottom: 40px; color: #8a94a6; font-size: 15px; }
+  @media (max-width: 900px) {
+    .dk-hero { grid-template-columns: 1fr; gap: 0; }
+    .dk-hero-art { height: 200px; order: -1; margin: 0 -24px; }
+    .dk-hero-text { padding-top: 28px; }
+    .dk-hero h1 { font-size: 38px; }
+    .dk-hero p { font-size: 17px; }
+  }
+  @media (max-width: 560px) {
+    .dk-wrap { padding: 0 16px; }
+    .dk-hero-art { margin: 0 -16px; }
+    .dk-nav { flex: none; padding: 4px; }
+    .dk-pill { padding: 8px 10px; font-size: 14px; gap: 6px; white-space: nowrap; }
+    .dk-pill svg { width: 16px; height: 16px; }
+    .dk-name { font-size: 16px; }
+    .dk-co { font-size: 10px; letter-spacing: .12em; }
+    .dk-eyebrow { font-size: 11px; letter-spacing: .14em; }
+    .dk-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
-<body>
+<body class="dk-on">
+
+<div id="decoy">
+  <header class="dk-top"><div class="dk-wrap dk-bar">
+    <div><div class="dk-co">SALEK TEXTILE LTD</div><div class="dk-name">STL Fabric Directory</div></div>
+    <nav class="dk-nav">
+      <button type="button" class="dk-pill on" id="dkSearchBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</button>
+      <button type="button" class="dk-pill" id="dkSignIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Sign in</button>
+    </nav>
+  </div></header>
+  <main class="dk-wrap">
+    <section class="dk-hero">
+      <div class="dk-hero-text">
+        <div class="dk-eyebrow">SALEK TEXTILE LIMITED (FABRIC UNIT) &middot; FABRIC LIBRARY</div>
+        <h1>STL Fabric Directory</h1>
+        <p>Every fabric code with its construction, dyeing, weaving and finishing data, in one place.</p>
+        <form id="dkSearch" class="dk-search" autocomplete="off" role="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="dkQ" type="search" name="q" placeholder="Search fabric code or colour&hellip;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search fabric code or colour">
+          <button type="button" id="dkReset" aria-label="Reset search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+        </form>
+        <div id="dkNote"></div>
+      </div>
+      <div class="dk-hero-art" aria-hidden="true"><div class="dk-warp"></div><div class="dk-reed"></div><div class="dk-shed"></div><div class="dk-bar2"></div><div class="dk-cloth"></div></div>
+    </section>
+    <section class="dk-sec">
+      <div class="dk-eyebrow2">FABRIC CODES</div>
+      <h2>All fabric codes</h2>
+      <div class="dk-meta"><span><b id="dkCount">3 fabric codes</b> &middot; <a id="dkSign2">Sign in</a> <b>for full details</b></span><span class="dk-tip">Tap a department card to see codes waiting for it</span></div>
+      <div id="dkGrid" class="dk-grid"></div>
+      <div id="dkEmpty" class="hidden"></div>
+    </section>
+  </main>
+  <footer class="dk-wrap dk-foot">STL Fabric Directory &middot; Salek Textile Limited (Fabric Unit)</footer>
+</div>
 
 <div id="login" class="hidden">
   <form class="card" id="loginForm">
@@ -742,11 +860,9 @@
   function emailOf(name) { return String(name).toLowerCase() + '@sukoon.chat'; }
   function nameOfEmail(email) { return known(String(email || '').split('@')[0]); }
 
-  $('loginForm').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var p = $('passIn').value;
-    if (!p) return;
-    // No need to pick a name: each person has their own passcode, so the one it opens tells us who it is.
+  // Signs in with the passcode alone. Each person has their own passcode, so the one it opens tells us who it is.
+  function signInWithPass(p) {
+    if (!auth) return Promise.reject(new Error('The app could not start. Check your internet and reopen it.'));
     // The person last signed in on this phone is tried first.
     var order = USERS.slice().sort(function (a, b) { return (b === pick) - (a === pick); });
     var n = order[0];
@@ -758,21 +874,32 @@
         throw err;
       });
     }
-    if (!auth) { $('loginErr').textContent = 'The app could not start. Check your internet and reopen it.'; return; }
-    $('loginBtn').disabled = true;
-    $('loginErr').textContent = '';
     // Only a fingerprint (hash) of the passcode is kept on this phone, to check it at the lock screen.
     // The passcode itself stays in memory while the app is open (it is needed for pictures and files).
-    hashPass(p).then(function (h) {
+    return hashPass(p).then(function (h) {
       store('chatPassHash', h); store('chatPass', null);
       pass = p; locked = false;
       return tryNext(0);
     }).then(function () {
-      store('chatName', n);
+      store('chatName', n); // the chat opens from onAuth
+    }, function (err) {
+      store('chatPassHash', null); pass = '';
+      throw err;
+    });
+  }
+
+  $('loginForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var p = $('passIn').value;
+    if (!p) return;
+    // No need to pick a name: each person has their own passcode, so the one it opens tells us who it is.
+    // The person last signed in on this phone is tried first.
+    $('loginBtn').disabled = true;
+    $('loginErr').textContent = '';
+    signInWithPass(p).then(function () {
       $('loginBtn').disabled = false; // the chat opens from onAuth below
     }).catch(function (err) {
       $('loginBtn').disabled = false;
-      store('chatPassHash', null); pass = '';
       var c = String(err && err.code || '');
       $('loginErr').textContent =
         /wrong-password|invalid-credential|invalid-login|user-not-found/.test(c) ? 'Wrong passcode. Please try again.' :
@@ -817,6 +944,7 @@
   }
 
   function openChat() {
+    decoyHide();
     $('login').classList.add('hidden');
     $('chat').classList.remove('hidden');
     paintWho();
@@ -826,6 +954,7 @@
     closeSheet(); closePanel(); endSelect(); closeStk(); closeAttach(); closeProf(); closeCam(); closeMore(); closeOut();
     $('chat').classList.add('hidden');
     $('login').classList.remove('hidden');
+    decoyShow();
     setPick(load('chatName'));
     $('passIn').value = '';
     $('loginErr').textContent = msg || '';
@@ -2129,7 +2258,7 @@
   }
 
   function paintUnread() {
-    document.title = unread ? '(' + unread + ') ' + appName() : appName();
+    document.title = decoyOn() ? 'STL Fabric Directory' : unread ? '(' + unread + ') ' + appName() : appName();
     try {
       if (unread && navigator.setAppBadge) navigator.setAppBadge(unread);
       else if (!unread && navigator.clearAppBadge) navigator.clearAppBadge();
@@ -2484,7 +2613,8 @@
     $('lockIn').value = ''; $('lockErr').textContent = '';
     setLockMode(!!load('chatPin'));
     $('lock').classList.remove('hidden');
-    setTimeout(function () { try { $('lockIn').focus(); } catch (e) {} }, 100);
+    decoyShow(); // the fabric directory covers the locked chat
+    setTimeout(function () { if (decoyOn()) return; try { $('lockIn').focus(); } catch (e) {} }, 100);
   }
 
   window.addEventListener('pagehide', function () {
@@ -2616,7 +2746,7 @@
   });
 
   // ---------- Chat name (shared by both people) ----------
-  function appName() { return load('chatTitle') || 'Sukoon'; }
+  function appName() { return load('chatTitle') || 'STL Fabric Directory'; }
   function paintName() {
     var n = appName();
     paintUnread();
@@ -3441,6 +3571,106 @@
       else if (skipped > 0) setStatus('Only the first 20 pictures were sent.');
     });
   }
+
+  // ---------- Decoy front page: STL Fabric Directory ----------
+  // Anyone opening the site sees a fabric directory. The only way in is to type your passcode
+  // (or your PIN, when the chat is locked on this phone) into the search box and press Enter.
+  // Anything else just searches the three fabric codes, so the page gives nothing away.
+  var FABRICS = [
+    { code: 'STL 00000', colour: 'Pure Indigo', weight: '10.56' },
+    { code: 'STL 11480', colour: '', weight: '' },
+    { code: 'STL 8463', colour: '', weight: '' }
+  ];
+  var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  var dkBusy = false, dkNoteTimer = null;
+
+  function decoyOn() { return document.body.classList.contains('dk-on'); }
+  function decoyShow() {
+    document.body.classList.add('dk-on');
+    $('decoy').classList.remove('hidden');
+    $('dkQ').value = ''; dkRender('');
+    document.title = 'STL Fabric Directory';
+  }
+  function decoyHide() {
+    document.body.classList.remove('dk-on');
+    $('decoy').classList.add('hidden');
+    $('dkQ').value = '';
+    try { $('dkQ').blur(); } catch (e) {}
+  }
+
+  function dkNorm(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function dkMatches(q) {
+    var k = dkNorm(q);
+    if (!k) return FABRICS;
+    return FABRICS.filter(function (f) { return dkNorm(f.code).indexOf(k) !== -1 || (f.colour && dkNorm(f.colour).indexOf(k) !== -1); });
+  }
+  function dkRender(q) {
+    var list = dkMatches(q), grid = $('dkGrid');
+    while (grid.firstChild) grid.removeChild(grid.firstChild);
+    list.forEach(function (f) {
+      var c = document.createElement('div'); c.className = 'dk-card';
+      c.innerHTML = '<div class="dk-tex"></div><div class="dk-body"><div class="dk-code"></div>' +
+        '<div class="dk-specs"><div><small>Colour</small><span class="c"></span></div><div><small>Weight</small><span class="w"></span></div></div>' +
+        '<button type="button" class="dk-lock">' + LOCK_SVG + 'Sign in for the full spec sheet</button></div>';
+      c.querySelector('.dk-code').textContent = f.code;
+      c.querySelector('.c').textContent = f.colour || '–';
+      var w = c.querySelector('.w');
+      w.textContent = f.weight || '–';
+      if (f.weight) { var u = document.createElement('em'); u.innerHTML = 'oz/yd&sup2;'; w.appendChild(u); }
+      c.querySelector('.dk-lock').addEventListener('click', dkSignInNote);
+      grid.appendChild(c);
+    });
+    $('dkCount').textContent = list.length + (list.length === 1 ? ' fabric code' : ' fabric codes');
+    var empty = $('dkEmpty');
+    empty.classList.toggle('hidden', list.length > 0);
+    if (!list.length) empty.textContent = 'No fabric codes match “' + String(q).slice(0, 40) + '”.';
+  }
+  function dkNote(text) {
+    clearTimeout(dkNoteTimer);
+    $('dkNote').textContent = text;
+    if (text) dkNoteTimer = setTimeout(function () { $('dkNote').textContent = ''; }, 4000);
+  }
+  function dkSignInNote(ev) {
+    if (ev) ev.preventDefault();
+    dkNote('Sign-in is only available on the STL office network.');
+  }
+
+  // The hidden way in. Resolves true when the chat opens.
+  function gateTry(q) {
+    if (locked && load('chatPassHash')) {
+      return hashPass(q).then(function (h) {
+        if (h === load('chatPassHash')) { openUnlocked(q); return true; }
+        if (!load('chatPin') || !/^\d{4,8}$/.test(q)) return false;
+        return pinOpen(q).then(function (p) { openUnlocked(p); return true; }, function () {
+          // Five wrong PINs switch the PIN off, so it cannot be guessed; the passcode still works
+          pinTries++;
+          if (pinTries >= 5) { store('chatPin', null); pinTries = 0; }
+          return false;
+        });
+      });
+    }
+    if (!authUser && auth) return signInWithPass(q).then(function () { return true; }, function () { return false; });
+    return Promise.resolve(false);
+  }
+
+  $('dkQ').addEventListener('input', function () { dkRender($('dkQ').value); dkNote(''); });
+  $('dkSearch').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var q = $('dkQ').value.trim();
+    if (!q || dkBusy) return;
+    if (dkMatches(q).length) { dkRender(q); return; } // a real fabric search
+    dkBusy = true; dkNote('Searching…');
+    gateTry(q).catch(function () { return false; }).then(function (ok) {
+      dkBusy = false;
+      if (ok) { dkNote(''); $('dkQ').value = ''; return; } // the chat opens by itself
+      $('dkQ').value = q; dkNote(''); dkRender(q);
+    });
+  });
+  $('dkReset').addEventListener('click', function () { $('dkQ').value = ''; dkRender(''); dkNote(''); });
+  $('dkSearchBtn').addEventListener('click', function () { try { $('dkQ').focus(); } catch (e) {} });
+  $('dkSignIn').addEventListener('click', dkSignInNote);
+  $('dkSign2').addEventListener('click', dkSignInNote);
+  dkRender('');
 
   // ---------- Start ----------
   (function () {

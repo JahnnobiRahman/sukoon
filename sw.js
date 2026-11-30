@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the phone so it opens instantly, even with weak internet.
 // It always tries the internet first, so new uploads to GitHub show up on the next open.
-var CACHE = 'sukoon-shell-v2';
+var CACHE = 'sukoon-shell-v3';
 var FILES = ['./', 'index.html', 'config.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
