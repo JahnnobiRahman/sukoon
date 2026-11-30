@@ -2255,7 +2255,7 @@
   var DOC_LOG = String(window.DOC_LOG_URL || '').trim(), docBusy = false;
 
   function logToDoc(id, m) {
-    if (!DOC_LOG || m.sys) return; // every real message is kept, disappearing ones too (system notes are not)
+    if (!DOC_LOG || m.sys || m.exp || m.ses) return; // disappearing messages are not kept
     var text = m.text ? String(m.text) : snippet(m) ? '[' + snippet(m) + ']' : '';
     if (!text) return;
     var q = docQueue(); q.push({ id: id, text: text.slice(0, 4000) });
