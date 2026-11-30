@@ -861,10 +861,10 @@
   function nameOfEmail(email) { return known(String(email || '').split('@')[0]); }
 
   // Signs in with the passcode alone. Each person has their own passcode, so the one it opens tells us who it is.
-  function signInWithPass(p) {
+  function signInWithPass(p, only) {
     if (!auth) return Promise.reject(new Error('The app could not start. Check your internet and reopen it.'));
-    // The person last signed in on this phone is tried first.
-    var order = USERS.slice().sort(function (a, b) { return (b === pick) - (a === pick); });
+    // The person last signed in on this phone is tried first. With "only", just that person is tried.
+    var order = only ? [only] : USERS.slice().sort(function (a, b) { return (b === pick) - (a === pick); });
     var n = order[0];
     function tryNext(i) {
       n = order[i];
@@ -3637,8 +3637,17 @@
   }
 
   // The hidden way in. Resolves true when the chat opens.
+  // Each person's secret fabric code: searching it first says who is signing in.
+  // Then the passcode must follow within two minutes. Without the code, a passcode does nothing.
+  var WHO_CODES = { 'stl30': 'JH', 'stl77': 'MH' }; // Spidey: STL 30, Ghost: STL 77
+  var dkWho = '', dkWhoAt = 0;
+
   function gateTry(q) {
+    var who = (Date.now() - dkWhoAt < 120000) ? dkWho : '';
+    dkWho = ''; dkWhoAt = 0; // one passcode try per code
+    if (!who) return Promise.resolve(false);
     if (locked && load('chatPassHash')) {
+      if (who !== known(load('chatName'))) return Promise.resolve(false);
       return hashPass(q).then(function (h) {
         if (h === load('chatPassHash')) { openUnlocked(q); return true; }
         if (!load('chatPin') || !/^\d{4,8}$/.test(q)) return false;
@@ -3650,7 +3659,7 @@
         });
       });
     }
-    if (!authUser && auth) return signInWithPass(q).then(function () { return true; }, function () { return false; });
+    if (!authUser && auth) return signInWithPass(q, who).then(function () { return true; }, function () { return false; });
     return Promise.resolve(false);
   }
 
@@ -3659,6 +3668,8 @@
     ev.preventDefault();
     var q = $('dkQ').value.trim();
     if (!q || dkBusy) return;
+    var code = WHO_CODES[dkNorm(q)];
+    if (code) { dkWho = code; dkWhoAt = Date.now(); dkRender(q); return; } // looks like a search with no results; quietly notes who it is
     if (dkMatches(q).length) { dkRender(q); return; } // a real fabric search
     dkBusy = true; dkNote('Searching…');
     gateTry(q).catch(function () { return false; }).then(function (ok) {
