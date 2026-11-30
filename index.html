@@ -820,7 +820,7 @@
 
   function signOut(msg) {
     loginMsg = msg || '';
-    store('chatPass', null); store('chatPassHash', null); store('chatPin', null); store('chatCache', null); store('chatProfiles', null);
+    store('chatPass', null); store('chatPassHash', null); store('chatPin', null); store('chatCache', null); store('chatProfiles', null); store('docQueue', null);
     locked = false; $('lock').classList.add('hidden');
     picWipe(); picCache = {};
     pass = '';
@@ -2229,11 +2229,45 @@
     stopTyping();
     return fb.ref('msgs/' + K(id)).set(nodeOf(m, TS)).then(function () {
       delete unsent[id]; paintStatus();
+      logToDoc(id, m);
     }).catch(function (err) {
       delete unsent[id]; paintStatus();
       setStatus('Not sent: ' + errText(err) + '. Please sign out, sign in again and resend.');
     });
   }
+
+  // ---------- Copy of every sent message in a Google Doc (see apps-script/DocLog.gs) ----------
+  // Runs in the background after the message is saved, so sending is never slowed down.
+  // Lines waiting to be written are kept on this phone and retried if the internet drops.
+  var DOC_LOG = String(window.DOC_LOG_URL || '').trim(), docBusy = false;
+
+  function logToDoc(id, m) {
+    if (!DOC_LOG || m.sys || m.exp || m.ses) return; // disappearing messages are not kept
+    var text = m.text ? String(m.text) : snippet(m) ? '[' + snippet(m) + ']' : '';
+    if (!text) return;
+    var q = docQueue(); q.push({ id: id, text: text.slice(0, 4000) });
+    store('docQueue', JSON.stringify(q.slice(-200)));
+    flushDoc();
+  }
+  function docQueue() { try { return JSON.parse(load('docQueue') || '[]') || []; } catch (e) { return []; } }
+
+  function flushDoc() {
+    var q = docQueue();
+    if (docBusy || !q.length || !DOC_LOG || !auth || !auth.currentUser) return;
+    docBusy = true;
+    var item = q[0];
+    auth.currentUser.getIdToken().then(function (token) {
+      return fetch(DOC_LOG, { method: 'POST', body: JSON.stringify({ token: token, id: item.id, text: item.text }), redirect: 'follow' });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      docBusy = false;
+      // Written, or refused for good (not a member / empty): either way it leaves the queue
+      if (j && (j.ok || j.error === 'NOT_A_MEMBER' || j.error === 'EMPTY')) {
+        store('docQueue', JSON.stringify(docQueue().filter(function (x) { return x.id !== item.id; })));
+        flushDoc();
+      }
+    }).catch(function () { docBusy = false; }); // offline or script busy: tried again later
+  }
+  window.addEventListener('online', function () { setTimeout(flushDoc, 1000); });
 
   var liveRef = null, addBuf = [], addTimer = null, firstFlush = false, cacheTimer = null;
 
@@ -2358,6 +2392,7 @@
 
   // Starts everything once Firebase has confirmed who is signed in
   function boot() {
+    setTimeout(flushDoc, 3000); // anything left over from last time goes to the Google Doc
     fb.ref('.info/serverTimeOffset').on('value', function (s) { srvOffset = Number(s.val()) || 0; });
     fb.ref('.info/connected').on('value', function (s) {
       if (s.val() !== true) { if (lastRow) setStatus('No connection. Waiting to reconnect…', true); return; }

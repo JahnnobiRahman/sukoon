@@ -9,3 +9,7 @@ const firebaseConfig = {
   messagingSenderId: "280477874408",
   appId: "1:280477874408:web:ffb59cc8bd635ce84e315d"
 };
+
+// Optional: every message is also written to a Google Doc. Paste the /exec link of the
+// "Sukoon chat log" Apps Script (apps-script/DocLog.gs) here. Leave it empty to switch this off.
+window.DOC_LOG_URL = '';
