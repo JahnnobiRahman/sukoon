@@ -18,7 +18,7 @@
  * Firebase sign-in token, which is checked with Google before anything is written.
  */
 
-var DOC_ID = '';                      // optional: an existing Google Doc ID
+var DOC_ID = '1fX52pykQN5njAhbPhsmB_74QZOn08NfWLnDs_QJbNwg';                    // optional: an existing Google Doc ID
 var DOC_TITLE = 'Sukoon chat log';
 var FIREBASE_API_KEY = 'AIzaSyAblsDbs2TXV1sZETAUxNX4vylgwAuy9bU'; // same public key as config.js
 var MEMBERS = { 'mh@sukoon.chat': 'MH', 'jh@sukoon.chat': 'JH' };
