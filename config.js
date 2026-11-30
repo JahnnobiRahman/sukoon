@@ -1,13 +1,13 @@
 // Paste your Apps Script Web app link (the one ending in /exec) between the quotes.
 window.CHAT_API = 'https://script.google.com/macros/s/AKfycbylask3K-nQe-fUw1l4bpvlvCvy3hX5L9yAfSFKPdgDvnIianLyxYsUusiY8-3Wxf2F/exec';
 const firebaseConfig = {
-  apiKey: "AIzaSyAblsDbs2TXV1sZETAUxNX4vylgwAuy9bU",
-  authDomain: "sukoon-585b0.firebaseapp.com",
-  databaseURL: "https://sukoon-585b0-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "sukoon-585b0",
-  storageBucket: "sukoon-585b0.firebasestorage.app",
-  messagingSenderId: "280477874408",
-  appId: "1:280477874408:web:ffb59cc8bd635ce84e315d"
+  apiKey: "AIzaSyDZO4qABvE21CmZmlG1qyFzWr8XyAZmF0s",
+  authDomain: "sukoon-1356a.firebaseapp.com",
+  databaseURL: "https://sukoon-1356a-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sukoon-1356a",
+  storageBucket: "sukoon-1356a.firebasestorage.app",
+  messagingSenderId: "354539723205",
+  appId: "1:354539723205:web:6b09728ed966bb5c47d3ac"
 };
 
 // Optional: every message is also written to a Google Doc. Paste the /exec link of the

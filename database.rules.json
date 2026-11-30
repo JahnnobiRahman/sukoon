@@ -1,0 +1,6 @@
+{
+  "rules": {
+    ".read": "auth != null && (auth.token.email == 'jh@sukoon.chat' || auth.token.email == 'mh@sukoon.chat')",
+    ".write": "auth != null && (auth.token.email == 'jh@sukoon.chat' || auth.token.email == 'mh@sukoon.chat')"
+  }
+}

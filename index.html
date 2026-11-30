@@ -3073,6 +3073,8 @@
         return fb.ref().update(up);
       });
     }).then(function () { setStatus(''); }).catch(function (err) {
+      // The old Google Sheet belongs to a different chat (its passcode is not ours): stop trying, quietly
+      if (isWrongPass(err)) { fb.ref('meta/migrated').set(true).catch(function () {}); setStatus(''); return; }
       setStatus('Earlier messages could not be copied yet: ' + errText(err));
     });
   }
@@ -3646,11 +3648,10 @@
     var who = (Date.now() - dkWhoAt < 120000) ? dkWho : '';
     dkWho = ''; dkWhoAt = 0; // one passcode try per code
     if (!who) return Promise.resolve(false);
-    if (locked && load('chatPassHash')) {
-      if (who !== known(load('chatName'))) return Promise.resolve(false);
+    if (locked && load('chatPassHash') && who === known(load('chatName'))) {
       return hashPass(q).then(function (h) {
         if (h === load('chatPassHash')) { openUnlocked(q); return true; }
-        if (!load('chatPin') || !/^\d{4,8}$/.test(q)) return false;
+        if (!load('chatPin') || !/^\d{4,8}$/.test(q)) return firebaseTry(q, who);
         return pinOpen(q).then(function (p) { openUnlocked(p); return true; }, function () {
           // Five wrong PINs switch the PIN off, so it cannot be guessed; the passcode still works
           pinTries++;
@@ -3659,8 +3660,24 @@
         });
       });
     }
-    if (!authUser && auth) return signInWithPass(q, who).then(function () { return true; }, function () { return false; });
-    return Promise.resolve(false);
+    return firebaseTry(q, who);
+  }
+
+  // Asks Firebase itself whether this passcode belongs to that person. Used when this phone's saved copy
+  // of the sign-in does not match (a different person, a changed passcode, or nothing saved yet).
+  function firebaseTry(q, who) {
+    if (!auth) return Promise.resolve(false);
+    var same = authUser && nameOfEmail(authUser.email) === who;
+    var keepHash = load('chatPassHash'), keepLocked = locked;
+    return signInWithPass(q, who).then(function () {
+      if (same) openUnlocked(q); // already signed in as this person, so Firebase sends no new sign-in event
+      return true;
+    }, function () {
+      // A wrong try must not undo this phone's sign-in
+      if (keepHash) store('chatPassHash', keepHash);
+      locked = keepLocked;
+      return false;
+    });
   }
 
   $('dkQ').addEventListener('input', function () { dkRender($('dkQ').value); dkNote(''); });
