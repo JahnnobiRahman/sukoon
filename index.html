@@ -335,9 +335,8 @@
 <div id="login" class="hidden">
   <form class="card" id="loginForm">
     <h1 class="appname">Sukoon</h1>
-    <p>Choose who you are and enter the passcode.</p>
-    <label>Who are you?</label>
-    <div id="who2"></div>
+    <p>Enter your passcode.</p>
+    <div id="who2" class="hidden"></div>
     <label for="passIn">Passcode</label>
     <input id="passIn" type="password" autocomplete="off" required>
     <button class="primary" id="loginBtn" type="submit">Enter chat</button>
@@ -745,19 +744,31 @@
 
   $('loginForm').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var n = pick, p = $('passIn').value;
-    if (!n) { $('loginErr').textContent = 'Please choose ' + USERS.map(dn).join(' or ') + ' first.'; return; }
+    var p = $('passIn').value;
     if (!p) return;
+    // No need to pick a name: each person has their own passcode, so the one it opens tells us who it is.
+    // The person last signed in on this phone is tried first.
+    var order = USERS.slice().sort(function (a, b) { return (b === pick) - (a === pick); });
+    var n = order[0];
+    function tryNext(i) {
+      n = order[i];
+      return auth.signInWithEmailAndPassword(emailOf(n), p).catch(function (err) {
+        var c = String(err && err.code || '');
+        if (i + 1 < order.length && /wrong-password|invalid-credential|invalid-login|user-not-found/.test(c)) return tryNext(i + 1);
+        throw err;
+      });
+    }
     if (!auth) { $('loginErr').textContent = 'The app could not start. Check your internet and reopen it.'; return; }
     $('loginBtn').disabled = true;
     $('loginErr').textContent = '';
     // Only a fingerprint (hash) of the passcode is kept on this phone, to check it at the lock screen.
     // The passcode itself stays in memory while the app is open (it is needed for pictures and files).
     hashPass(p).then(function (h) {
-      store('chatName', n); store('chatPassHash', h); store('chatPass', null);
+      store('chatPassHash', h); store('chatPass', null);
       pass = p; locked = false;
-      return auth.signInWithEmailAndPassword(emailOf(n), p);
+      return tryNext(0);
     }).then(function () {
+      store('chatName', n);
       $('loginBtn').disabled = false; // the chat opens from onAuth below
     }).catch(function (err) {
       $('loginBtn').disabled = false;
