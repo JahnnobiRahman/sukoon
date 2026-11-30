@@ -2652,6 +2652,7 @@
   function openUnlocked(p) {
     lockTries = 0; pinTries = 0; pass = p; locked = false;
     $('lock').classList.add('hidden');
+    decoyHide(); // the chat was already open underneath, so uncover it here (enter() skips that step)
     try { $('lockIn').blur(); } catch (e) {}
     var n = known(load('chatName'));
     if (authUser && n) {
