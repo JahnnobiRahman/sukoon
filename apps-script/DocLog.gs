@@ -20,7 +20,7 @@
 
 var DOC_ID = '1fX52pykQN5njAhbPhsmB_74QZOn08NfWLnDs_QJbNwg'; // the Google Doc the chat is copied into
 var DOC_TITLE = 'Sukoon chat log';
-var FIREBASE_API_KEY = 'AIzaSyDZO4qABvE21CmZmlG1qyFzWr8XyAZmF0s'; // same public key as config.js
+var FIREBASE_API_KEY = 'AIzaSyAblsDbs2TXV1sZETAUxNX4vylgwAuy9bU'; // same public key as config.js
 var MEMBERS = { 'mh@sukoon.chat': 'Ghost', 'jh@sukoon.chat': 'Spidey' }; // sign-in email → name written in the doc
 var TIME_ZONE = 'Asia/Dhaka';
 var DATE_FORMAT = 'd MMM yyyy, h:mm a';
