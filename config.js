@@ -12,4 +12,4 @@ const firebaseConfig = {
 
 // Optional: every message is also written to a Google Doc. Paste the /exec link of the
 // "Sukoon chat log" Apps Script (apps-script/DocLog.gs) here. Leave it empty to switch this off.
-window.DOC_LOG_URL = 'https://script.google.com/macros/s/AKfycbzM2UVLZ1uyysbKFQwB3v8upBsyQYBnKF67GS861AgBhCEj-3W5f33Cz_IYHvTNF_4Q/exec';
+window.DOC_LOG_URL = '';
